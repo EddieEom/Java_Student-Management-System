@@ -1,6 +1,6 @@
 # 학생·과목 학사정보시스템
 
-학교 수업에서 학생 정보를 입력하고 SQL Server에 저장하는 Spring MVC 애플리케이션을 만들었습니다. 이후 과목명과 담당교수를 관리하는 **Course 모듈**에 같은 구조를 적용했습니다. 담당교수가 맡은 과목을 찾고, 조회 결과를 정렬하고, 목록에서 바로 수정하거나 삭제할 수 있는 학사 관리 화면으로 확장했습니다.
+학교 수업에서 학생 정보를 입력하고 SQL Server에 저장하는 Spring MVC 웹사이트를 만들었습니다. 이후 과목명과 담당교수를 관리하는 **Course 모듈**에 같은 구조를 적용했습니다. 담당교수가 맡은 과목을 찾고, 조회 결과를 정렬하고, 목록에서 바로 수정하거나 삭제할 수 있는 학사 관리 화면으로 확장했습니다.
 
 **엄유준 · 한국폴리텍대학 부산캠퍼스 소프트웨어융합과**
 
@@ -55,7 +55,7 @@ Swagger UI에는 학생·과목별 목록, 상세, 등록, 수정, 삭제를 나
 ## AI를 어떻게 활용했는가
 
 - **요구사항과 코드 대조** — 학생·과목 CRUD, MVC와 REST 서비스 공유, 두 인증 방식, Swagger UI, 전용 프런트엔드를 확인 대상으로 정했습니다. AI에 강의 자료와 저장소를 대조하도록 요청하고, 설명의 근거가 되는 컨트롤러·필터·화면 경로를 확인했습니다.
-- **화면 사용성 개선** — 직접 과목 목록을 열어 보니 관리 열에 수정만 보였습니다. 상세 화면에는 삭제 기능이 있었지만 목록에서 바로 실행하기 어려웠습니다. 이 차이를 캡처로 전달했고, AI가 기존 삭제 경로와 확인창을 재사용해 목록에 버튼을 추가했습니다. 이후 학생·과목·API 화면의 메뉴와 표, 입력 라벨을 학사 ERP 형식으로 통일하는 작업에도 AI를 활용했습니다. [목록 삭제 버튼 변경](https://github.com/EddieEom/Java_Student-Management-System/commit/068cd2477ff78e1dfcb0aee3ac22d742e755b465) · [공통 UI 변경](https://github.com/EddieEom/Java_Student-Management-System/commit/4974ddf5aecf229b561a15050170b6fa79a82800)
+- **화면 사용성 개선** — 상세 화면에는 삭제 기능이 있었지만 목록에서 바로 실행하기 어려웠습니다. UX 개선을 위해 AI에 캡처로 전달했고, AI가 학생·과목·API 화면의 메뉴와 표, 입력 라벨을 학사 ERP 형식으로 통일하는 작업에도 AI를 활용했습니다. [공통 UI 변경](https://github.com/EddieEom/Java_Student-Management-System/commit/4974ddf5aecf229b561a15050170b6fa79a82800)
 - **실행 오류 진단** — 강의 중 시도한 Spring AI 연동을 걷어낸 뒤에도 로컬 서버에서 OpenAI 인증 오류가 발생했습니다. 실행 로그를 AI와 검토해 IntelliJ 실행 경로에 OpenAI JAR가 포함된 사실을 찾았고, 직접 Maven 의존성 조회 명령을 실행해 Spring AI 항목이 없음을 확인했습니다. 같은 프로젝트라도 IDE가 실행한 라이브러리 목록과 Maven의 조회 결과를 구분해야 원인을 좁힐 수 있었습니다.
 
 ## 로컬 실행과 확인 자료
@@ -65,4 +65,4 @@ Swagger UI에는 학생·과목별 목록, 상세, 등록, 수정, 삭제를 나
 3. Windows PowerShell에서 `.\mvnw.cmd spring-boot:run`을 실행합니다. macOS·Linux에서는 `sh mvnw spring-boot:run`을 사용합니다.
 4. `http://localhost:8080/login`에서 실습용 웹 계정으로 로그인합니다. 학생은 `/students`, 과목은 `/courses`, API 클라이언트는 `/fetch-demo.html`, Swagger UI는 `/swagger-ui/index.html`에서 확인합니다.
 
-위 이미지는 로컬 실행 화면입니다. 10주차 HTTP 검증 32건은 인메모리 저장소로 수행한 당시의 기록입니다. 현재 인증 설정에서 Postman 요청을 다시 실행할 때는 `X-API-Key` 헤더를 추가합니다. [HTTP 검증 기록](docs/week10-http-smoke-results.json) · [Postman 요청 모음](postman/Week10-REST-CRUD.postman_collection.json) · [강의 요구사항 대조 기록](docs/pdf-requirements-review.md)
+위 이미지는 로컬 실행 화면입니다. HTTP 검증 32건은 인메모리 저장소로 수행한 당시의 기록입니다. 현재 인증 설정에서 Postman 요청을 다시 실행할 때는 `X-API-Key` 헤더를 추가합니다. [HTTP 검증 기록](docs/week10-http-smoke-results.json) · [Postman 요청 모음](postman/Week10-REST-CRUD.postman_collection.json) · [강의 요구사항 대조 기록](docs/pdf-requirements-review.md)
