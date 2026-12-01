@@ -1,6 +1,10 @@
 package kr.ac.kopo.backendintro.config;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
@@ -8,11 +12,20 @@ import org.springframework.context.annotation.Configuration;
         title = "학생 관리 REST API",
         version = "1.0",
         description = """
-Spring Boot 기반 학생 관리 서비스의 REST API 문서입니다.
-학생 조회, 등록, 수정, 삭제, 검색, 정렬, 페이징 기능을 제공합니다.
+Spring Boot 기반 학생 관리 REST API 입니다.
+API 호출 시 X-API-Key Header 인증이 필요합니다.
 """
 
-    )
+    ),
+    security = {
+        @SecurityRequirement(name = "apiKeyAuth")
+    }
+)
+@SecurityScheme(
+    name = "apiKeyAuth",
+    type = SecuritySchemeType.APIKEY,
+    in = SecuritySchemeIn.HEADER,
+    paramName = "X-API-Key"
 )
 public class OpenApiConfig {
 }
