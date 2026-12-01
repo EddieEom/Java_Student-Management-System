@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <header class="masthead" th:fragment="navigation(section)">
+            <div class="masthead-inner">
+                <a class="brand" href="students.html" th:href="@{/students}">
+                    <span class="seal" aria-hidden="true">學</span>
+                    학사정보시스템
+                </a>
+                <nav class="primary-nav" aria-label="주 메뉴">
+                    <a
+                        href="students.html"
+                        th:href="@{/students}"
+                        th:aria-current="${section == 'students' ? 'page' : null}"
+                    >
+                        학생 관리
+                    </a>
+                    <a
+                        href="courses.html"
+                        th:href="@{/courses}"
+                        th:aria-current="${section == 'courses' ? 'page' : null}"
+                    >
+                        과목 관리
+                    </a>
+                    <a
+                        href="../static/fetch-demo.html"
+                        th:href="@{/fetch-demo.html}"
+                        th:aria-current="${section == 'api' ? 'page' : null}"
+                    >
+                        학생 API 관리
+                    </a>
+                </nav>
+                <form class="signout" method="post" action="/logout" th:action="@{/logout}">
+                    <button type="submit">로그아웃</button>
+                </form>
+            </div>
+        </header>
+    </body>
+</html>

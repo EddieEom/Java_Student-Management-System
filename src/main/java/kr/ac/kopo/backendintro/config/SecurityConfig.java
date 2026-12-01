@@ -1,4 +1,5 @@
 package kr.ac.kopo.backendintro.config;
+
 import kr.ac.kopo.backendintro.security.ApiKeyAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -18,13 +19,14 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
     private final String apiKey;
+
     public SecurityConfig(@Value("${app.api-key}") String apiKey) {
         this.apiKey = apiKey;
     }
+
     @Bean
     @Order(1)
-    public SecurityFilterChain apiSecurityFilterChain(
-        HttpSecurity http) throws Exception {
+    public SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
         ApiKeyAuthenticationFilter apiKeyFilter =
             new ApiKeyAuthenticationFilter(apiKey);
         http
@@ -42,14 +44,14 @@ public class SecurityConfig {
             );
         return http.build();
     }
+
     @Bean
     @Order(2)
-    public SecurityFilterChain webSecurityFilterChain(
-            HttpSecurity http) throws Exception {
+    public SecurityFilterChain webSecurityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/logout-success").permitAll()
+                .requestMatchers("/login", "/logout-success", "/css/course.css").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
@@ -66,10 +68,12 @@ public class SecurityConfig {
             );
         return http.build();
     }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
     @Bean
     public UserDetailsService userDetailsService(
         PasswordEncoder passwordEncoder) {
